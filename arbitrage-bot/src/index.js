@@ -9,6 +9,9 @@ import logger from './utils/logger.js';
 
 class ArbitrageBettingBot {
   constructor() {
+    // Validate configuration
+    this.validateConfig();
+    
     this.scrapers = {
       ladbrokes: new LadbrokesScraper(),
       pointsbet: new PointsBetScraper(),
@@ -16,9 +19,23 @@ class ArbitrageBettingBot {
     };
     
     this.calculator = new ArbitrageCalculator();
-    this.discordBot = new DiscordBot();
+    this.discordBot = new DiscordBot(config);
     this.isRunning = false;
     this.processedOpportunities = new Set(); // Track processed opportunities
+  }
+
+  validateConfig() {
+    if (!config.discord.token) {
+      throw new Error('DISCORD_TOKEN is missing from .env file');
+    }
+    if (!config.discord.channelId) {
+      throw new Error('DISCORD_CHANNEL_ID is missing from .env file');
+    }
+    if (!config.discord.clientId) {
+      logger.warn('DISCORD_CLIENT_ID is missing from .env file (optional)');
+    }
+    
+    logger.info('Configuration validated successfully');
   }
 
   async initialize() {

@@ -1,9 +1,9 @@
 import { Client, GatewayIntentBits, EmbedBuilder } from 'discord.js';
-import { config } from '../../config/config.js';
 import logger from '../utils/logger.js';
 
 export class DiscordBot {
-  constructor() {
+  constructor(config) {
+    this.config = config;
     this.client = new Client({
       intents: [
         GatewayIntentBits.Guilds,
@@ -28,6 +28,7 @@ export class DiscordBot {
       this.channel = this.client.channels.cache.get(this.channelId);
       if (!this.channel) {
         logger.error(`Could not find Discord channel with ID: ${this.channelId}`);
+        logger.error('Available channels:', this.client.channels.cache.map(c => `${c.name}: ${c.id}`).join(', '));
       } else {
         logger.info(`Connected to Discord channel: ${this.channel.name}`);
       }
@@ -45,7 +46,11 @@ export class DiscordBot {
 
   async connect() {
     try {
-      await this.client.login(config.discord.token);
+      if (!this.config.discord.token) {
+        throw new Error('Discord token is missing. Please check your .env file.');
+      }
+      
+      await this.client.login(this.config.discord.token);
       logger.info('Discord bot connection initiated');
     } catch (error) {
       logger.error(`Failed to connect Discord bot: ${error.message}`);

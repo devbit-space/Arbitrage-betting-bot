@@ -7,14 +7,13 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "test": "node test/test.js"
+    "test": "node test/test.js",
+    "test-bot": "node test-simple-bot.js"
   },
   "dependencies": {
     "puppeteer": "^21.5.2",
     "discord.js": "^14.14.1",
     "node-cron": "^3.0.3",
-    "axios": "^1.6.2",
-    "cheerio": "^1.0.0-rc.12",
     "winston": "^3.11.0",
     "dotenv": "^16.3.1"
   },

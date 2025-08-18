@@ -4,9 +4,9 @@ dotenv.config();
 export const config = {
   // Discord Configuration
   discord: {
-    token: process.env.DISCORD_TOKEN,
-    channelId: process.env.DISCORD_CHANNEL_ID,
-    clientId: process.env.DISCORD_CLIENT_ID
+    token: process.env.DISCORD_TOKEN || '',
+    channelId: process.env.DISCORD_CHANNEL_ID || '',
+    clientId: process.env.DISCORD_CLIENT_ID || ''
   },
 
   // Scraping Configuration
@@ -18,7 +18,7 @@ export const config = {
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
   },
 
-  // Bookmaker URLs
+  // Bookmaker URLs - Updated with actual URLs
   bookmakers: {
     ladbrokes: {
       name: 'Ladbrokes',
@@ -60,14 +60,14 @@ export const config = {
 
   // Arbitrage Configuration
   arbitrage: {
-    minProfitPercentage: 1.0, // Minimum 1% profit
-    maxProfitPercentage: 15.0, // Maximum 15% profit (suspicious)
-    minStake: 10, // Minimum stake amount
-    maxStake: 1000 // Maximum stake amount
+    minProfitPercentage: parseFloat(process.env.ARBITRAGE_MIN_PROFIT) || 1.0,
+    maxProfitPercentage: parseFloat(process.env.ARBITRAGE_MAX_PROFIT) || 15.0,
+    minStake: 10,
+    maxStake: 1000
   },
 
   // Cron Schedule (every 5 minutes)
-  schedule: '*/5 * * * *',
+  schedule: process.env.CRON_SCHEDULE || '*/5 * * * *',
 
   // Logging
   logging: {
