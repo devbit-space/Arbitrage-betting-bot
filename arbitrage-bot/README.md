@@ -1,6 +1,6 @@
 # Discord Arbitrage Betting Bot
 
-A Node.js bot that automatically detects arbitrage opportunities across Australian bookmakers (Ladbrokes, PointsBet, Sportsbet) and posts them to Discord.
+A Node.js bot that automatically detects arbitrage opportunities across Australian bookmakers (Ladbrokes, PointsBet, Sportsbet, etc) and posts them to Discord.
 
 ## Features
 
