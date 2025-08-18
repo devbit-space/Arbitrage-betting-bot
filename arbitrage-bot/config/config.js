@@ -1,0 +1,77 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
+export const config = {
+  // Discord Configuration
+  discord: {
+    token: process.env.DISCORD_TOKEN,
+    channelId: process.env.DISCORD_CHANNEL_ID,
+    clientId: process.env.DISCORD_CLIENT_ID
+  },
+
+  // Scraping Configuration
+  scraping: {
+    headless: true,
+    timeout: 30000,
+    retryAttempts: 3,
+    retryDelay: 5000,
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+  },
+
+  // Bookmaker URLs
+  bookmakers: {
+    ladbrokes: {
+      name: 'Ladbrokes',
+      baseUrl: 'https://www.ladbrokes.com.au',
+      sports: {
+        afl: '/sports/australian-rules/afl',
+        nrl: '/sports/rugby-league/nrl',
+        basketball: '/sports/basketball',
+        soccer: '/sports/football',
+        baseball: '/sports/baseball',
+        tennis: '/sports/tennis'
+      }
+    },
+    pointsbet: {
+      name: 'PointsBet',
+      baseUrl: 'https://pointsbet.com.au',
+      sports: {
+        afl: '/sports/australian-rules/afl',
+        nrl: '/sports/rugby-league/nrl',
+        basketball: '/sports/basketball',
+        soccer: '/sports/football',
+        baseball: '/sports/baseball',
+        tennis: '/sports/tennis'
+      }
+    },
+    sportsbet: {
+      name: 'Sportsbet',
+      baseUrl: 'https://www.sportsbet.com.au',
+      sports: {
+        afl: '/sports/australian-rules/afl',
+        nrl: '/sports/rugby-league/nrl',
+        basketball: '/sports/basketball',
+        soccer: '/sports/football',
+        baseball: '/sports/baseball',
+        tennis: '/sports/tennis'
+      }
+    }
+  },
+
+  // Arbitrage Configuration
+  arbitrage: {
+    minProfitPercentage: 1.0, // Minimum 1% profit
+    maxProfitPercentage: 15.0, // Maximum 15% profit (suspicious)
+    minStake: 10, // Minimum stake amount
+    maxStake: 1000 // Maximum stake amount
+  },
+
+  // Cron Schedule (every 5 minutes)
+  schedule: '*/5 * * * *',
+
+  // Logging
+  logging: {
+    level: process.env.LOG_LEVEL || 'info',
+    file: 'logs/arbitrage-bot.log'
+  }
+};
